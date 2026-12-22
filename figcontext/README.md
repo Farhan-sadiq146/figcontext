@@ -1,6 +1,6 @@
 # figcontext — Figma ↔ AI bridge (no usage limits)
 
-A simple file that lets your CLI know what's going on in your Figma file using the Figma plugin API. The plugin and bridge themselves are named **oc mcp**.
+A simple file that lets your CLI know what's going on in your Figma file using the Figma plugin API. The plugin and bridge themselves are named **figcontext**.
 
 Let opencode, Claude Code, Cursor, or any AI **read your open Figma file and change it**. No Figma Dev Mode MCP, no 6/month limit.
 
@@ -16,7 +16,7 @@ The plugin auto-connects — no codes, no channels, nothing to paste.
 
 **3. Add the plugin to Figma** — in Figma Desktop open any file:
 - `Plugins → Development → Import plugin from manifest…` → pick `manifest.json` in THIS folder (re-import only if `manifest.json` itself changes)
-- Then `Plugins → Development → oc mcp` → it connects by itself and stays connected while its window is open
+- Then `Plugins → Development → figcontext` → it connects by itself and stays connected while its window is open
 
 Done. Restart opencode/Claude/Cursor once so it loads the bridge (`node setup-opencode.js` already merged the MCP config).
 
@@ -28,7 +28,7 @@ Done. Restart opencode/Claude/Cursor once so it loads the bridge (`node setup-op
 
 **1.** Make sure the bridge is up (`http://localhost:3055/health` says `ok`).
 
-**2.** In Figma run `oc mcp` — it auto-connects (keep its window open; it reconnects by itself if the connection drops).
+**2.** In Figma run `figcontext` — it auto-connects (keep its window open; it reconnects by itself if the connection drops).
 
 **3.** Paste the link (`http://localhost:3055/file`) to ANY AI and tell it what to do:
 - `this is my Figma file: <link> — code the hero section in React`

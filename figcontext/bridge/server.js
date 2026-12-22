@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// oc mcp bridge — WebSocket server (Figma plugin ui.html) + HTTP link API + MCP stdio server (opencode/CLI).
+// figcontext bridge — WebSocket server (Figma plugin ui.html) + HTTP link API + MCP stdio server (opencode/CLI).
 // Only dep: ws. Logs go to stderr; stdout is reserved for MCP JSON-RPC.
 //
 // TWO WAYS TO USE:
@@ -93,7 +93,7 @@ async function sendToFigma(command, params = {}, timeoutMs = 45000) {
       });
   }
   const ws = figmaSocket;
-  if (!ws || ws.readyState !== 1) throw new Error("No Figma plugin connected. In Figma: run oc mcp (auto-connects).");
+  if (!ws || ws.readyState !== 1) throw new Error("No Figma plugin connected. In Figma: run the figcontext plugin (auto-connects).");
   const id = `mcp-${Date.now()}-${(++msgSeq)}`;
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => {
@@ -196,7 +196,7 @@ const server = http.createServer((req, res) => {
 
   if (req.method === "GET" && u.pathname === "/") {
     res.writeHead(200, { ...cors, "Content-Type": "text/plain" });
-    res.end("oc mcp bridge. Figma connects via WS here. AI link: GET /file  Commands: POST /api/<command>");
+    res.end("figcontext bridge. Figma connects via WS here. AI link: GET /file  Commands: POST /api/<command>");
     return;
   }
   json(404, { ok: false, error: "Unknown route. Try GET /health, GET /status, GET /file, POST /api/<command>." });
@@ -864,7 +864,7 @@ async function handleMcp(req) {
     return reply(id, {
       protocolVersion: (params && params.protocolVersion) || "2024-11-05",
       capabilities: { tools: {} },
-      serverInfo: { name: "oc-mcp-bridge", version: "1.0.0" },
+      serverInfo: { name: "figcontext-bridge", version: "1.0.0" },
     });
   }
   if (method === "notifications/initialized" || (typeof method === "string" && method.startsWith("notifications/"))) return;

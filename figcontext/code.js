@@ -1,7 +1,7 @@
 "use strict";
-// oc mcp — main thread (figma.* side). No network here.
+// figcontext — main thread (figma.* side). No network here.
 // Talks only to ui.html via postMessage. UI owns the WebSocket to the bridge.
-figma.showUI(__html__, { width: 340, height: 520, title: "oc mcp bridge" });
+figma.showUI(__html__, { width: 340, height: 520, title: "figcontext" });
 // Accepts 3, 4, 6, or 8 hex digits (with or without "#"). For 4/8-digit input the
 // RGB part is returned and the alpha digit(s) are ignored here. Returns null for
 // anything else and NEVER throws (motionKeyframeValue relies on null to pick TEXT_DATA).

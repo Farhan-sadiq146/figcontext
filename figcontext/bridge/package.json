@@ -1,5 +1,5 @@
 {
-  "name": "oc-mcp-bridge",
+  "name": "figcontext-bridge",
   "version": "1.0.0",
   "description": "Local WebSocket + MCP stdio bridge between Figma plugin and opencode / any MCP CLI",
   "type": "commonjs",

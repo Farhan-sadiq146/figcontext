@@ -1,7 +1,7 @@
 {
-  "name": "oc-mcp",
+  "name": "figcontext",
   "version": "1.0.0",
-  "description": "Your Figma Plugin",
+  "description": "Figma plugin + local MCP bridge: let an AI agent read and write the open Figma file",
   "main": "code.js",
   "scripts": {
     "build": "tsc -p tsconfig.json",

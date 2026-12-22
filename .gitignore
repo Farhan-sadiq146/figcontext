@@ -1,9 +1,9 @@
-# Dependencies (nested copies exist under oc mcp\ and oc mcp\bridge\)
+# Dependencies (nested copies exist under figcontext\ and figcontext\bridge\)
 node_modules/
 
 # Machine-specific opencode config: holds an absolute path.
-# Tracked reference is oc mcp\opencode.example.json
-oc mcp/opencode.json
+# Tracked reference is figcontext\opencode.example.json
+figcontext/opencode.json
 
 # Runtime / machine state
 .bridge-port

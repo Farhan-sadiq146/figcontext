@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  oc mcp - ONE-CLICK SETUP + RUN (3-step setup)
+REM  figcontext - ONE-CLICK SETUP + RUN (3-step setup)
 REM  Just double-click this file. No questions, no config.
 REM  It installs what it needs, builds, configures opencode,
 REM  installs the skill, and starts the bridge.
@@ -9,13 +9,13 @@ REM  Keep this window OPEN while using Figma.
 REM  Advanced: FIGMA_BRIDGE_PORT=4000 start-bridge.bat
 REM            start-bridge.bat 4000
 REM ============================================================
-title oc mcp bridge
+title figcontext bridge
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 
 echo.
 echo  ============================================
-echo   oc mcp bridge - one-click setup
+echo   figcontext bridge - one-click setup
 echo  ============================================
 echo.
 
@@ -137,7 +137,7 @@ echo   Health: http://localhost:%PORT%/health  (should say ok)
 echo  ============================================
 echo.
 echo   Figma: Plugins -^> Development -^> Import from manifest (first time)
-echo          pick manifest.json in this folder, then run oc mcp
+echo          pick manifest.json in this folder, then run figcontext
 echo          it shows FIG-XXXX and turns green when connected.
 echo.
 cd /d "%~dp0bridge"

@@ -1,6 +1,6 @@
-# GUIDE.md — oc mcp setup + use (for AI assistants and humans)
+# GUIDE.md — figcontext setup + use (for AI assistants and humans)
 
-`oc mcp` connects an AI coding CLI (opencode, Claude Code, Cursor) to the user's
+`figcontext` connects an AI coding CLI (opencode, Claude Code, Cursor) to the user's
 open Figma file: live read + write, no Figma Dev Mode MCP, no usage limits.
 
 ## 1. First-time setup (do once)
@@ -12,7 +12,7 @@ open Figma file: live read + write, no Figma Dev Mode MCP, no usage limits.
    builds `code.js`, writes the opencode MCP config, installs the skill, and
    starts the bridge (`ws://localhost:3055`).
 4. Restart the CLI once so it loads the new MCP server + skill.
-5. In Figma, run `Plugins → Development → oc mcp`. It auto-connects.
+5. In Figma, run `Plugins → Development → figcontext`. It auto-connects.
 
 ## 2. Everyday use (no setup)
 
@@ -80,7 +80,7 @@ Live (plugin running): `GET /health` → `ok`; `GET /status` →
 
 | You see | Fix |
 |---|---|
-| `No Figma plugin connected` | Run the `oc mcp` plugin in Figma (auto-connects) |
+| `No Figma plugin connected` | Run the `figcontext` plugin in Figma (auto-connects) |
 | `ws closed code=1006` looping | Bridge not running — start `start-bridge.bat`, keep open |
 | Port 3055 busy | Close extra bat windows — only ONE at a time |
 | Stale/wrong data | Re-run plugin (loads fresh `code.js`/`ui.html`) |

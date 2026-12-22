@@ -9,9 +9,9 @@ Local WebSocket bridge, 157 tools, no Dev Mode, no usage limits, no API key.
 
 [![Figma Plugin](https://img.shields.io/badge/Figma-development%20plugin-F24E1E?logo=figma&logoColor=white)](https://www.figma.com)
 [![MCP](https://img.shields.io/badge/MCP-model%20context%20protocol-6E56CF)](https://modelcontextprotocol.io)
-[![Tools](https://img.shields.io/badge/tools-157-brightgreen)](oc%20mcp/bridge/server.js)
+[![Tools](https://img.shields.io/badge/tools-157-brightgreen)](figcontext/bridge/server.js)
 [![Node](https://img.shields.io/badge/node-%E2%89%A518-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![License](https://img.shields.io/badge/license-MIT-blue)](oc%20mcp/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](figcontext/LICENSE)
 [![Works with](https://img.shields.io/badge/works%20with-opencode%20%C2%B7%20Claude%20Code%20%C2%B7%20Cursor%20%C2%B7%20any%20MCP%20client-black)](#works-with)
 
 [Quick start](#quick-start) · [Why](#why-figcontext) · [What it can do](#what-it-can-do) · [How it works](#how-it-works) · [FAQ](#faq)
@@ -74,7 +74,7 @@ The whole thing is a plugin, a Node bridge, and a socket on localhost. Nothing p
 
 Also included: `undo`, `batch_tools`, `watch_document`, `create_slide`, `create_table`, `create_sticky`, `create_code_block`, `set_vector_network`, `outline_stroke`, `rescale_node`, `set_dev_status`, `notify`, version-history snapshots, and font/variable/component-key imports.
 
-Every tool argument shape is documented in [`oc mcp/skill/figma-bridge/references/tools.md`](oc%20mcp/skill/figma-bridge/references/tools.md), and [`SKILL.md`](oc%20mcp/skill/figma-bridge/SKILL.md) teaches an agent when to reach for which.
+Every tool argument shape is documented in [`figcontext/skill/figma-bridge/references/tools.md`](figcontext/skill/figma-bridge/references/tools.md), and [`SKILL.md`](figcontext/skill/figma-bridge/SKILL.md) teaches an agent when to reach for which.
 
 ---
 
@@ -87,7 +87,7 @@ Grab LTS from [nodejs.org](https://nodejs.org) if you do not have it.
 
 ```bash
 git clone https://github.com/Farhan-sadiq146/figcontext.git
-cd "figcontext/oc mcp"
+cd "figcontext/figcontext"
 npm install && cd bridge && npm install
 ```
 
@@ -108,8 +108,8 @@ node bridge/server.js
 In **Figma Desktop**, with any file open:
 
 ```
-Plugins → Development → Import plugin from manifest…   → choose "oc mcp/manifest.json"
-Plugins → Development → oc mcp
+Plugins → Development → Import plugin from manifest…   → choose "figcontext/manifest.json"
+Plugins → Development → figcontext
 ```
 
 It connects by itself. No codes, no channels, nothing to paste.
@@ -121,14 +121,14 @@ It connects by itself. No codes, no channels, nothing to paste.
   "mcp": {
     "figma-bridge": {
       "type": "local",
-      "command": ["node", "/ABSOLUTE/PATH/TO/oc mcp/bridge/server.js"],
+      "command": ["node", "/ABSOLUTE/PATH/TO/figcontext/bridge/server.js"],
       "enabled": true
     }
   }
 }
 ```
 
-Or copy [`oc mcp/opencode.example.json`](oc%20mcp/opencode.example.json) and fix the path.
+Or copy [`figcontext/opencode.example.json`](figcontext/opencode.example.json) and fix the path.
 
 Ask it: *"read my current Figma selection and rebuild it as a React component."*
 
@@ -158,7 +158,7 @@ The bridge is both an MCP server and a WebSocket relay. It exposes 157 tools, fo
 Repository layout:
 
 ```
-oc mcp/
+figcontext/
 ├─ manifest.json        plugin manifest (ws://localhost:3055 only)
 ├─ code.ts / code.js    plugin main thread — code.js is prebuilt, a clone loads instantly
 ├─ ui.html              plugin UI
@@ -200,11 +200,11 @@ So a fresh clone loads in Figma without running `tsc` first.
 
 | File | What it covers |
 |---|---|
-| [`oc mcp/README.md`](oc%20mcp/README.md) | full setup walkthrough |
-| [`oc mcp/GUIDE.md`](oc%20mcp/GUIDE.md) | day-to-day usage |
-| [`oc mcp/skill/figma-bridge/SKILL.md`](oc%20mcp/skill/figma-bridge/SKILL.md) | the agent-facing contract |
-| [`oc mcp/skill/figma-bridge/references/tools.md`](oc%20mcp/skill/figma-bridge/references/tools.md) | every tool and its arguments |
-| [`oc mcp/context.md`](oc%20mcp/context.md) | Figma Plugin API background |
+| [`figcontext/README.md`](figcontext/README.md) | full setup walkthrough |
+| [`figcontext/GUIDE.md`](figcontext/GUIDE.md) | day-to-day usage |
+| [`figcontext/skill/figma-bridge/SKILL.md`](figcontext/skill/figma-bridge/SKILL.md) | the agent-facing contract |
+| [`figcontext/skill/figma-bridge/references/tools.md`](figcontext/skill/figma-bridge/references/tools.md) | every tool and its arguments |
+| [`figcontext/context.md`](figcontext/context.md) | Figma Plugin API background |
 
 ---
 

@@ -43,7 +43,7 @@
 </head>
 <body>
 <div class="topbar">
-  <h2>oc mcp bridge</h2>
+  <h2>figcontext</h2>
   <button id="minBtn" title="Minimize panel"><span id="minIcon"></span></button>
 </div>
 <div id="panelBody">
@@ -268,7 +268,7 @@ function connect() {
       reconnectTimer = setTimeout(function() { if (wantConnected) connect(); }, delay);
     }
   };
-  ws.onerror = function(ev) { setActivity('err', 'Error', 'Cannot reach the bridge at ' + url + '.'); log('ws error to ' + url + ' (start bridge: node server.js in oc mcp/bridge, keep it open)'); };
+  ws.onerror = function(ev) { setActivity('err', 'Error', 'Cannot reach the bridge at ' + url + '.'); log('ws error to ' + url + ' (start bridge: node server.js in figcontext/bridge, keep it open)'); };
 }
 
 document.getElementById('connBtn').onclick = function() {

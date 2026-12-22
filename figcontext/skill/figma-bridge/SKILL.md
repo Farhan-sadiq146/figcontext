@@ -1,6 +1,6 @@
 ---
 name: figma-bridge
-description: Read and write live Figma files via the local oc mcp bridge link or MCP tools (selection, node trees, styles, variables, exports, creating frames/text/components). Use when the user pastes a localhost file link, mentions Figma, or wants to code a design or generate layouts in Figma.
+description: Read and write live Figma files via the local figcontext bridge link or MCP tools (selection, node trees, styles, variables, exports, creating frames/text/components). Use when the user pastes a localhost file link, mentions Figma, or wants to code a design or generate layouts in Figma.
 license: MIT
 compatibility: opencode
 metadata:
@@ -20,7 +20,7 @@ I connect you to the user's **open Figma file** through a local bridge (no Figma
 This is the normal flow. No bat file, no manual setup, no popups — just drive it:
 0. Bridge check: `GET /health` (port from the link, default 3055). If unreachable, start it YOURSELF silently — find `bridge/server.js` via the MCP config (`mcp.figma-bridge.command[1]` in opencode.json → `<repo>/bridge/server.js`), run `wscript <repo>/bridge/ensure-bridge.vbs` (hidden window, no-ops if already up), wait ~8s, re-check. Never ask the user to double-click anything.
 1. Call `get_status`. If a plugin is already connected, skip to step 4.
-2. If none: tell the user ONE thing — "In Figma, run the `oc mcp` plugin — it auto-connects, nothing to paste." (If they don't have the plugin: import `manifest.json` from the downloaded folder once via `Plugins → Development → Import plugin from manifest`.)
+2. If none: tell the user ONE thing — "In Figma, run the `figcontext` plugin — it auto-connects, nothing to paste." (If they don't have the plugin: import `manifest.json` from the downloaded folder once via `Plugins → Development → Import plugin from manifest`.)
 3. Call `get_status` again to verify. If it still reports no plugin, tell the user to re-run the plugin (it auto-connects, keep the window open), then retry once.
 4. Call `get_document_info` and reply with a one-line summary (file name, pages, current page). You are now connected — proceed with the task.
 
@@ -30,7 +30,7 @@ Note: in MCP flow the bridge listens on its own (opencode spawns it via stdio, s
 
 1. MCP flow (default): nothing to start — the bridge is already listening (spawned via stdio). Just run Start above.
 2. HTTP link flow only: the bridge must be running: `http://localhost:3055/health` says `ok` (adjust port if the link uses another). If not, tell the user: double-click `start-bridge.bat` in the downloaded folder and keep it open.
-3. The Figma plugin `oc mcp` must be running in the open file (it auto-connects, nothing to paste — keep its window open).
+3. The Figma plugin `figcontext` must be running in the open file (it auto-connects, nothing to paste — keep its window open).
 4. No channels or codes — the bridge auto-routes to the connected plugin. If several Figma files are open, keep only the target plugin window open.
 
 On `No Figma plugin connected` / `ok:false` errors: stop, tell the user to re-run the plugin (it auto-connects), then retry once. Do not guess node IDs.

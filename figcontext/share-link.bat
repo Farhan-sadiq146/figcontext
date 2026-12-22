@@ -1,12 +1,12 @@
 @echo off
 REM ============================================================
-REM  oc mcp - PUBLIC share link (for Claude / ChatGPT in browser).
+REM  figcontext - PUBLIC share link (for Claude / ChatGPT in browser).
 REM  Turns your local bridge into a public https link via Cloudflare.
 REM  Needs: start-bridge.bat running + Figma plugin running.
 REM  NOTE: Claude in a browser can READ the link. Changing the file
 REM  still needs the local bridge + a coding CLI (opencode/Claude Code).
 REM ============================================================
-title oc mcp public share link
+title figcontext public share link
 setlocal
 
 cd /d "%~dp0"

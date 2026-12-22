@@ -1,7 +1,7 @@
-// oc mcp — main thread (figma.* side). No network here.
+// figcontext — main thread (figma.* side). No network here.
 // Talks only to ui.html via postMessage. UI owns the WebSocket to the bridge.
 
-figma.showUI(__html__, { width: 340, height: 520, title: "oc mcp bridge" });
+figma.showUI(__html__, { width: 340, height: 520, title: "figcontext" });
 
 // ---------- helpers ----------
 

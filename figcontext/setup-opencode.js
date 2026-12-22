@@ -1,4 +1,4 @@
-// opencode config merge for oc mcp.
+// opencode config merge for figcontext.
 // Usage:
 //   node setup-opencode.js                 -> writes GLOBAL config (~/.config/opencode/opencode.json)
 //   node setup-opencode.js --project DIR   -> also writes DIR/opencode.json (project-local)

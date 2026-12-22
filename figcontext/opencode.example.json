@@ -3,7 +3,7 @@
   "mcp": {
     "figma-bridge": {
       "type": "local",
-      "command": ["node", "/ABSOLUTE/PATH/TO/oc mcp/bridge/server.js"],
+      "command": ["node", "/ABSOLUTE/PATH/TO/figcontext/bridge/server.js"],
       "enabled": true
     }
   }
