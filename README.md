@@ -7,8 +7,6 @@
 Read any open Figma file, then write back into it — frames, text, components, variables, prototypes.
 Local WebSocket bridge, 157 tools, no Dev Mode, no usage limits, no API key.
 
-<img src="docs/hero.svg" alt="figcontext - an AI agent reading and writing a Figma file through a local bridge" width="100%" />
-
 [![Figma Plugin](https://img.shields.io/badge/Figma-development%20plugin-F24E1E?logo=figma&logoColor=white)](https://www.figma.com)
 [![MCP](https://img.shields.io/badge/MCP-model%20context%20protocol-6E56CF)](https://modelcontextprotocol.io)
 [![Tools](https://img.shields.io/badge/tools-157-brightgreen)](oc%20mcp/bridge/server.js)
