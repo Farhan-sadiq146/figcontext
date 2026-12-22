@@ -1,0 +1,23 @@
+# Dependencies (nested copies exist under oc mcp\ and oc mcp\bridge\)
+node_modules/
+
+# Machine-specific opencode config: holds an absolute path.
+# Tracked reference is oc mcp\opencode.example.json
+oc mcp/opencode.json
+
+# Runtime / machine state
+.bridge-port
+
+# Logs
+*.log
+*.log.*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Known junk: a bat can expand %USERPROFILE% unexpanded and create this folder
+%USERPROFILE%/
