@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-label="figcontext — an AI agent reading and writing a Figma file through a local bridge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B0F"/>
+      <stop offset="0.55" stop-color="#0E0C14"/>
+      <stop offset="1" stop-color="#0B0B0F"/>
+    </linearGradient>
+
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F24E1E" stop-opacity="0"/>
+      <stop offset="0.28" stop-color="#F24E1E" stop-opacity="0.9"/>
+      <stop offset="0.52" stop-color="#A259FF" stop-opacity="0.95"/>
+      <stop offset="0.74" stop-color="#6E56CF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#1ABCFE" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="flowSoft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A259FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#A259FF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#1ABCFE" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#A259FF" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#A259FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1ABCFE" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#1ABCFE" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+
+    <filter id="tiny" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="520" fill="url(#bg)"/>
+  <rect width="1600" height="520" fill="url(#grid)"/>
+  <ellipse cx="1180" cy="200" rx="420" ry="260" fill="url(#glow)"/>
+  <ellipse cx="1420" cy="360" rx="360" ry="200" fill="url(#glow2)"/>
+
+  <!-- left: design canvas with artboards -->
+  <g stroke="#FFFFFF" stroke-opacity="0.16" fill="none" stroke-width="1.4">
+    <rect x="96" y="150" width="150" height="104" rx="6"/>
+    <rect x="268" y="150" width="150" height="104" rx="6"/>
+    <rect x="96" y="276" width="322" height="104" rx="6"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.2" fill="none">
+    <path d="M96 210H246M96 240H206"/>
+    <path d="M268 214H418M268 244H378"/>
+    <path d="M112 316H300M112 346H240"/>
+  </g>
+  <g fill="#FFFFFF" fill-opacity="0.22">
+    <rect x="112" y="166" width="42" height="10" rx="5"/>
+    <rect x="284" y="166" width="58" height="10" rx="5"/>
+  </g>
+  <!-- selection handles on the middle artboard -->
+  <g stroke="#A259FF" stroke-width="1.6" fill="#0B0B0F">
+    <rect x="268" y="150" width="150" height="104" rx="6" fill="none"/>
+    <rect x="264" y="146" width="8" height="8"/>
+    <rect x="414" y="146" width="8" height="8"/>
+    <rect x="264" y="250" width="8" height="8"/>
+    <rect x="414" y="250" width="8" height="8"/>
+  </g>
+
+  <!-- connecting flow -->
+  <path d="M430 245C620 245 700 232 860 236" stroke="url(#flowSoft)" stroke-width="58" fill="none" filter="url(#soft)" stroke-linecap="round"/>
+  <path d="M430 245C620 245 700 232 860 236" stroke="url(#flow)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/>
+
+  <!-- particles -->
+  <g fill="#FFFFFF">
+    <circle cx="560" cy="238" r="2" opacity="0.55"/>
+    <circle cx="628" cy="228" r="1.6" opacity="0.5"/>
+    <circle cx="704" cy="242" r="2.2" opacity="0.6"/>
+    <circle cx="778" cy="230" r="1.4" opacity="0.45"/>
+    <circle cx="842" cy="240" r="1.8" opacity="0.5"/>
+  </g>
+
+  <!-- right: bridge node -->
+  <g>
+    <circle cx="940" cy="236" r="46" fill="#141019" stroke="#A259FF" stroke-opacity="0.55" stroke-width="1.6"/>
+    <circle cx="940" cy="236" r="66" fill="none" stroke="#A259FF" stroke-opacity="0.18" stroke-width="1.2"/>
+    <circle cx="940" cy="236" r="88" fill="none" stroke="#A259FF" stroke-opacity="0.09" stroke-width="1.2"/>
+    <path d="M926 222l28 14-28 14z" fill="#A259FF" fill-opacity="0.85"/>
+  </g>
+
+  <!-- final: terminal prompt -->
+  <path d="M1010 236H1120" stroke="url(#flow)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <rect x="1136" y="196" width="330" height="80" rx="10" fill="#0F0D15" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.4"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">
+    <text x="1164" y="243" fill="#6E56CF">›</text>
+    <text x="1192" y="243" fill="#E8E6F0" fill-opacity="0.72">read selection → build component</text>
+    <rect x="1192" y="250" width="196" height="2" fill="#1ABCFE" fill-opacity="0.35"/>
+  </g>
+  <rect x="1440" y="226" width="3" height="22" fill="#F24E1E">
+    <animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- wordmark -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="96" y="452" font-size="34" fill="#FFFFFF" fill-opacity="0.94" letter-spacing="1">figcontext</text>
+    <text x="96" y="482" font-size="17" fill="#FFFFFF" fill-opacity="0.38" letter-spacing="0.6">Figma ⇄ your AI agent · local bridge · 157 tools</text>
+  </g>
+</svg>
